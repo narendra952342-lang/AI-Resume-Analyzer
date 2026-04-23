@@ -202,10 +202,17 @@ async function loadJobRoles() {
             return;
         }
         
+        console.log('Loading job roles from:', `${API_BASE_URL}/job-roles`);
         const response = await fetch(`${API_BASE_URL}/job-roles`);
-        const data = await response.json();
         
-        if (data.status === 'success') {
+        if (!response.ok) {
+            throw new Error(`HTTP error! status: ${response.status}`);
+        }
+        
+        const data = await response.json();
+        console.log('Job roles response:', data);
+        
+        if (data.status === 'success' && data.roles && data.roles.length > 0) {
             select.innerHTML = '<option value="">Select a job role...</option>';
             data.roles.forEach(role => {
                 const option = document.createElement('option');
@@ -213,9 +220,20 @@ async function loadJobRoles() {
                 option.textContent = role;
                 select.appendChild(option);
             });
+            console.log('✓ Loaded', data.roles.length, 'job roles');
+        } else if (data.status === 'error') {
+            select.innerHTML = '<option value="">Error: ' + (data.message || 'No job roles available') + '</option>';
+            console.error('Backend error:', data.message);
+        } else {
+            select.innerHTML = '<option value="">No job roles found</option>';
+            console.error('Unexpected response format:', data);
         }
     } catch (error) {
         console.error('Error loading job roles:', error);
+        const select = document.getElementById('jobRole');
+        if (select) {
+            select.innerHTML = '<option value="">Error loading roles</option>';
+        }
     }
 }
 
@@ -585,7 +603,7 @@ async function submitFeedback() {
     feedbackBtn.innerHTML = '<span class="loading"></span> Submitting...';
     
     try {
-        const response = await fetch(`${API_BASE_URL}/submit-feedback`, {
+        const fetchOptions = {
             method: 'POST',
             headers: {
                 'Content-Type': 'application/json'
@@ -595,7 +613,14 @@ async function submitFeedback() {
                 user_rating: parseInt(rating),
                 user_comment: feedbackText
             })
-        });
+        };
+        
+        // Add auth header if token exists
+        if (authToken) {
+            fetchOptions.headers['Authorization'] = `Bearer ${authToken}`;
+        }
+        
+        const response = await fetch(`${API_BASE_URL}/submit-feedback`, fetchOptions);
         
         const data = await response.json();
         

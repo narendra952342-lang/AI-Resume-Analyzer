@@ -51,19 +51,45 @@
                 </div>
                 <div class="pdf-container">
                     <div id="pdfViewer" class="pdf-viewer">
-                        <iframe id="pdfFrame" width="100%" height="100%" frameborder="0"></iframe>
+                        <div id="pdfPreview" style="display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100%; gap: 20px; padding: 40px;">
+                            <div style="text-align: center;">
+                                <div style="font-size: 80px; margin-bottom: 20px;">📄</div>
+                                <h3 id="pdfFileName" style="margin: 0; color: #333;">Resume.pdf</h3>
+                                <p style="color: #666; margin-top: 10px;">Click below to view or download</p>
+                            </div>
+                            <div style="display: flex; gap: 15px;">
+                                <button id="viewPdfBtn" class="download-btn" style="padding: 12px 30px; cursor: pointer;">👁️ View PDF</button>
+                                <button id="downloadPdfMainBtn" class="download-btn" style="padding: 12px 30px; cursor: pointer;">⬇️ Download PDF</button>
+                            </div>
+                        </div>
                     </div>
                 </div>
             </section>
 
-
+            <!-- Right Panel: Overleaf Code -->
+            <section class="code-panel">
+                <div class="panel-header">
+                    <h2>💻 LaTeX Code</h2>
+                    <div style="display: flex; gap: 10px;">
+                        <button class="download-btn" id="copyCodeBtn" title="Copy Code">
+                            📋 Copy Code
+                        </button>
+                        <button class="download-btn" id="openOverleafBtn" title="Edit in Overleaf">
+                            🔗 Edit in Overleaf
+                        </button>
+                    </div>
+                </div>
+                <div class="code-container">
+                    <pre id="codeContent" style="margin: 0; padding: 20px; overflow-y: auto; height: 100%; background: #f5f5f5; border-radius: 8px; font-family: 'Courier New', monospace; font-size: 12px; line-height: 1.4; color: #333;"></pre>
+                </div>
+            </section>
         </main>
 
         <!-- Status Messages -->
         <div id="statusMessage" class="status-message"></div>
     </div>
 
-    <!-- Modals -->
+    Modals
     <div id="loadingModal" class="modal hidden">
         <div class="modal-content">
             <div class="spinner"></div>

@@ -104,7 +104,7 @@ def fetch_job_roles():
     finally:
         conn.close()
 
-def save_analysis(filename: str, score: float):
+def save_analysis(filename: str, score: float, user_id: int = None):
     """Save resume analysis to database"""
     conn = get_db_connection()
     if not conn:
@@ -114,7 +114,7 @@ def save_analysis(filename: str, score: float):
         cursor = conn.cursor()
         cursor.execute(
             "INSERT INTO resumes (user_id, file_name, match_score) VALUES (%s, %s, %s)",
-            (1, filename, score)
+            (user_id, filename, score)
         )
         conn.commit()
         return True
@@ -124,7 +124,7 @@ def save_analysis(filename: str, score: float):
     finally:
         conn.close()
 
-def save_feedback(resume_score: float, user_rating: int, user_comment: str):
+def save_feedback(resume_score: float, user_rating: int, user_comment: str, user_id: int = None):
     """Save user feedback to database"""
     conn = get_db_connection()
     if not conn:
@@ -134,10 +134,10 @@ def save_feedback(resume_score: float, user_rating: int, user_comment: str):
         cursor = conn.cursor()
         cursor.execute(
             """
-            INSERT INTO feedback (resume_score, user_rating, user_comment)
-            VALUES (%s, %s, %s)
+            INSERT INTO feedback (user_id, resume_score, user_rating, user_comment)
+            VALUES (%s, %s, %s, %s)
             """,
-            (resume_score, user_rating, user_comment)
+            (user_id, resume_score, user_rating, user_comment)
         )
         conn.commit()
         return True
@@ -425,9 +425,21 @@ async def get_job_roles():
     return {"status": "success", "roles": role_names}
 
 @app.post("/api/analyze-resume")
-async def analyze_resume(file: UploadFile = File(...), job_role: str = Form(...)):
+async def analyze_resume(file: UploadFile = File(...), job_role: str = Form(...), authorization: str = Header(None)):
     """Analyze resume and return skill match"""
     try:
+        # Extract user_id from token if provided
+        user_id = None
+        if authorization:
+            try:
+                scheme, token = authorization.split()
+                if scheme.lower() == "bearer":
+                    payload = verify_jwt_token(token)
+                    if payload:
+                        user_id = payload.get("user_id")
+            except:
+                pass  # Continue without user_id
+        
         # Read file
         content = await file.read()
         resume_text = extract_text_from_file(content, file.filename)
@@ -445,8 +457,8 @@ async def analyze_resume(file: UploadFile = File(...), job_role: str = Form(...)
         # Match skills
         found, missing, score = match_skills(resume_text, target["required_skills"])
         
-        # Save analysis
-        save_analysis(file.filename, score)
+        # Save analysis with user_id
+        save_analysis(file.filename, score, user_id)
         
         return {
             "status": "success",
@@ -500,13 +512,26 @@ Be concise and actionable.
         return {"status": "error", "message": str(e)}
 
 @app.post("/api/submit-feedback")
-async def submit_feedback(feedback: FeedbackRequest):
+async def submit_feedback(feedback: FeedbackRequest, authorization: str = Header(None)):
     """Submit user feedback"""
     try:
+        # Extract user_id from token if provided
+        user_id = None
+        if authorization:
+            try:
+                scheme, token = authorization.split()
+                if scheme.lower() == "bearer":
+                    payload = verify_jwt_token(token)
+                    if payload:
+                        user_id = payload.get("user_id")
+            except:
+                pass  # Continue without user_id
+        
         success = save_feedback(
             feedback.resume_score,
             feedback.user_rating,
-            feedback.user_comment
+            feedback.user_comment,
+            user_id
         )
         
         if success:

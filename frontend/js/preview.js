@@ -3,8 +3,16 @@
 const templatesData = {
     modern: {
         name: 'Modern',
-        pdfPath: './pdfs/modern_resume.pdf',
-        overleafCode: `\\documentclass[11pt,a4paper]{article}
+        pdfPath: './pdfs/Bitu_Sahu_Resume.pdf',
+        overleafCode: `%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%
+% Welcome to Overleaf --- just edit your LaTeX on the left,
+% and we'll compile it for you on the right. If you open the
+% 'Share' menu, you can invite other users to edit at the same
+% time. See www.overleaf.com/learn for more info. Enjoy!
+%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\\documentclass[11pt,a4paper]{article}
 
 % Packages for formatting
 \\usepackage[utf8]{inputenc}
@@ -37,13 +45,13 @@ const templatesData = {
     {\\Huge \\textbf{Bitu Sahu}} \\\\ \\vspace{6pt}
     \\href{mailto:bitusahu1437@gmail.com}{bitusahu1437@gmail.com} \\ \$|\$ \\ 
     +91 7004784852 \\ \$|\$ \\ 
-    \\href{www.linkedin.com/in/bitu-sahu-68b412334}{linkedin.com/in/bitu-sahu} \\ \$|\$ \\ 
-    \\href{https://github.com/Bitusahu2006}{github.com/Bitusahu2006}
+    \\href{www.linkedin.com/in/bitu-sahu-68b412334}{linkedin.com} \\ \$|\$ \\ 
+    \\href{https://github.com/Bitusahu2006}{github.com}
 \\end{center}
 
 % -------------------- SUMMARY --------------------
 \\section{Profile Summary}
-Results-driven AI \\& Data Science student (9.04 CGPA) with strong foundations in Machine Learning, Natural Language Processing (NLP), and Computer Vision. Adept at using Python and modern data frameworks to build end-to-end intelligent systems, from data pipeline engineering to interactive web deployments. Passionate about leveraging data to solve complex problems and actively seeking roles in Python Development, AI, and Data Science.
+AI \\& Data Science student (9.04 CGPA) with strong foundations in Machine Learning, Natural Language Processing (NLP), and Computer Vision. Adept at using Python and modern data frameworks to build end-to-end intelligent systems, from data pipeline engineering to interactive web deployments. Passionate about leveraging data to solve complex problems and actively seeking roles in Python Development, AI, and Data Science.
 
 % -------------------- TECHNICAL SKILLS --------------------
 \\section{Technical Skills}
@@ -57,27 +65,27 @@ Results-driven AI \\& Data Science student (9.04 CGPA) with strong foundations i
 % -------------------- PROJECTS --------------------
 \\section{Key Projects}
 
-\\noindent \\textbf{AI Resume Analyzer System} \$|\$ \\textit{Python, NLP, Streamlit, MySQL, Plotly} 
+\\noindent \\textbf{Portfolio Optimization using Python} \$|\$ \\textit{Python, NumPy, Pandas, Matplotlib}
+\\hfill \\href{https://github.com/Bitusahu2006/Portfolio-Optimization-using-Python}{GitHub}
 \\begin{itemize}[leftmargin=0.2in, topsep=2pt, itemsep=0pt]
-    \\item Architected an intelligent web application to automate the resume screening process, extracting key entities, skills, and metrics using Natural Language Processing (NLP).
-    \\item Developed an interactive dashboard using Streamlit and Plotly to visualize skill-matching percentages, providing users with instant, data-backed feedback to improve their profiles.
-    \\item Engineered a robust backend utilizing Python and MySQL to securely manage and query applicant data.
+    \\item Built a portfolio optimization project using Python to analyze asset allocation, risk, and return for better investment decisions.
+    \\item Used financial data analysis and visualization techniques to compare portfolio performance and support data-driven optimization.
 \\end{itemize}
 \\vspace{4pt}
 
-\\noindent \\textbf{Real-Time Theft Detection System} \$|\$ \\textit{Python, OpenCV, Computer Vision}
+\\noindent \\textbf{FinMate AI - Smart Expense Tracker with Budget Monitoring} \$|\$ \\textit{Python, FastAPI, React, SQL}
+\\hfill \\href{https://github.com/Bitusahu2006/finmate-ai}{GitHub}
 \\begin{itemize}[leftmargin=0.2in, topsep=2pt, itemsep=0pt]
-    \\item Built a computer vision application designed to identify suspicious activities and potential theft in real-time video feeds.
-    \\item Utilized OpenCV for image processing, background subtraction, and contour detection to accurately track motion and trigger automated alerts.
-    \\item Optimized the algorithmic efficiency to ensure low-latency processing suitable for live camera integration.
+    \\item Developed a smart expense tracking system to record spending, monitor budgets, and provide better visibility into personal finances.
+    \\item Designed features for expense categorization, budget alerts, and dashboard-based insights to help users manage money efficiently.
 \\end{itemize}
 \\vspace{4pt}
 
-\\noindent \\textbf{Jarvis Voice-Activated AI Assistant} \$|\$ \\textit{Python, Speech Recognition, OpenCV, APIs}
+\\noindent \\textbf{AI Resume Analyzer} \$|\$ \\textit{Python, NLP, Streamlit, MySQL}
+\\hfill \\href{https://github.com/Bitusahu2006/AI-Resume-Analyzer}{GitHub}
 \\begin{itemize}[leftmargin=0.2in, topsep=2pt, itemsep=0pt]
-    \\item Developed a cross-platform desktop AI assistant capable of automating system-level commands (volume control, application launching, screen capturing) via voice triggers.
-    \\item Implemented a dual-layer authentication system featuring both standard login and a secure voice-biometric bypass for seamless access.
-    \\item Integrated external Web APIs and Text-to-Speech (TTS) engines to fetch real-time information and deliver dynamic audio responses.
+    \\item Created an AI-based resume analyzer that extracts skills, evaluates resumes, and compares them against job requirements.
+    \\item Used NLP and an interactive web interface to generate resume feedback, skill matching insights, and improvement suggestions.
 \\end{itemize}
 
 % -------------------- EDUCATION --------------------
@@ -89,12 +97,17 @@ Results-driven AI \\& Data Science student (9.04 CGPA) with strong foundations i
 \\noindent \\textbf{St. John's Inter College} \\hfill Ranchi, Jharkhand \\\\
 \\textit{Senior Secondary Education (Percentage: 87.00\\%)} \\hfill \\textit{2023 -- 2024}
 
-% -------------------- CERTIFICATIONS --------------------
+%-----------CERTIFICATIONS-----------
 \\section{Certifications}
-\\begin{itemize}[leftmargin=0.2in, itemsep=0pt]
+\\begin{itemize}[leftmargin=1.2em]
     \\item \\textbf{GenAI Powered Data Analytics Job Simulation} --- Forage
+    
     \\item \\textbf{AI Tools Workshop} --- Be10X
+    
     \\item \\textbf{Programming Fundamentals using Python} --- Infosys Springboard
+    
+    \\item \\textbf{Python Programming Course} --- Scaler
+    
     \\item \\textbf{Data Science \\& Analytics} --- HP Foundation
 \\end{itemize}
 
@@ -285,7 +298,9 @@ Bachelor of Science in Computer Science | University Name | 2018
 // ============ DOM ELEMENTS ============
 
 const templateBtns = document.querySelectorAll('.template-btn');
-const pdfFrame = document.getElementById('pdfFrame');
+const pdfFileName = document.getElementById('pdfFileName');
+const viewPdfBtn = document.getElementById('viewPdfBtn');
+const downloadPdfMainBtn = document.getElementById('downloadPdfMainBtn');
 const codeContent = document.getElementById('codeContent');
 const copyCodeBtn = document.getElementById('copyCodeBtn');
 const openOverleafBtn = document.getElementById('openOverleafBtn');
@@ -298,7 +313,7 @@ let currentTemplate = 'modern';
 // ============ INITIALIZE ============
 
 document.addEventListener('DOMContentLoaded', () => {
-    loadTemplate('modern');
+    loadTemplate('modern', false); // Don't show loading on initial load
     attachEventListeners();
 });
 
@@ -316,7 +331,10 @@ function attachEventListeners() {
     // Code actions
     copyCodeBtn.addEventListener('click', copyCodeToClipboard);
     openOverleafBtn.addEventListener('click', openInOverleaf);
-    downloadPdfBtn.addEventListener('click', downloadPdf);
+    
+    // PDF actions
+    viewPdfBtn.addEventListener('click', viewPdf);
+    downloadPdfMainBtn.addEventListener('click', downloadPdf);
 }
 
 // ============ TEMPLATE SWITCHING ============
@@ -332,28 +350,34 @@ function switchTemplate(templateName) {
         }
     });
 
-    // Load template
-    loadTemplate(templateName);
+    // Load template with loading indicator
+    loadTemplate(templateName, true);
     currentTemplate = templateName;
 }
 
-function loadTemplate(templateName) {
+function loadTemplate(templateName, showLoadingIndicator = false) {
     const template = templatesData[templateName];
     if (!template) return;
 
-    showLoading(true);
+    if (showLoadingIndicator) {
+        showLoading(true);
+    }
 
-    // Small delay for visual feedback
+    // Load immediately
     setTimeout(() => {
-        // Load PDF
-        pdfFrame.src = template.pdfPath;
-
+        // Update PDF file name display
+        const fileName = template.pdfPath.split('/').pop();
+        pdfFileName.textContent = fileName;
+        
         // Load Code
         codeContent.textContent = template.overleafCode;
 
-        showLoading(false);
-        showStatus(`${template.name} template loaded!`, 'success');
-    }, 500);
+        // Hide loading immediately
+        if (showLoadingIndicator) {
+            showLoading(false);
+            showStatus(`${template.name} template loaded!`, 'success');
+        }
+    }, 100);
 }
 
 // ============ COPY CODE ============
@@ -409,6 +433,18 @@ function downloadPdf() {
     document.body.removeChild(link);
 
     showStatus('PDF download started!', 'success');
+}
+
+// ============ VIEW PDF ============
+
+function viewPdf() {
+    const template = templatesData[currentTemplate];
+    const pdfPath = template.pdfPath;
+    
+    // Open PDF in new tab
+    window.open(pdfPath, '_blank');
+    
+    showStatus('Opening PDF in new window...', 'info');
 }
 
 // ============ UI HELPERS ============
